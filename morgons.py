@@ -24,7 +24,6 @@ DEFAULT_TOPICS = [
 ]
 
 DEFAULT_CACHE_DIR = Path.home() / ".cache" / "morgons"
-DEFAULT_WPM = 150
 API_URL = "https://api.perplexity.ai/chat/completions"
 DEFAULT_MODEL = "sonar"
 
@@ -244,17 +243,6 @@ def speak(text: str):
 # Sync print
 # ---------------------------------------------------------------------------
 
-def sync_print(text: str, wpm: int):
-    """Print words one at a time at the given words-per-minute rate."""
-    words = text.split()
-    if not words:
-        return
-    delay = 60.0 / max(wpm, 1)
-    for i, word in enumerate(words):
-        end = " " if i < len(words) - 1 else "\n"
-        print(word, end=end, flush=True)
-        time.sleep(delay)
-
 
 def speak_paragraphs(bulletin: str):
     """Print and speak the bulletin one paragraph at a time for rough sync."""
@@ -301,17 +289,6 @@ def main():
     )
     parser.set_defaults(speak=True)
     parser.add_argument(
-        "--sync-print",
-        action="store_true",
-        help="Print words gradually at approx. speech pace (see --wpm)",
-    )
-    parser.add_argument(
-        "--wpm",
-        type=int,
-        default=DEFAULT_WPM,
-        help=f"Words per minute for --sync-print (default: {DEFAULT_WPM})",
-    )
-    parser.add_argument(
         "--cache-dir",
         metavar="DIR",
         default=str(DEFAULT_CACHE_DIR),
@@ -339,8 +316,6 @@ def main():
         bulletin = cached.read_text(encoding="utf-8")
         if args.speak:
             speak_paragraphs(bulletin)
-        elif args.sync_print:
-            sync_print(bulletin, args.wpm)
         else:
             print(bulletin)
         return
@@ -369,8 +344,6 @@ def main():
 
     if args.speak:
         speak_paragraphs(bulletin)
-    elif args.sync_print:
-        sync_print(bulletin, args.wpm)
     else:
         print(bulletin)
 

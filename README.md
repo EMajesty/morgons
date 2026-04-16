@@ -69,8 +69,6 @@ Re-read the last cached bulletin without fetching new data:
 | Flag | Default | Description |
 |---|---|---|
 | `--model MODEL` | `sonar` | Perplexity model |
-| `--sync-print` | off | Print words gradually at speech pace (when `--no-speak`) |
-| `--wpm N` | `150` | Words per minute for `--sync-print` |
 | `--cache-dir DIR` | `~/.cache/morgons` | Where to write cached output |
 
 ## Cache
